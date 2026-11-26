@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import {
   BrowserRouter as Router,
   Routes,
@@ -12,6 +13,8 @@ import About from "./pages/About";
 import Projects from "./pages/Projects";
 import ProjectDetail from "./pages/ProjectDetail";
 import Contact from "./pages/Contact";
+import { ScrollProgress, CursorFollower } from "./components/Effects";
+import Snowfield from "./components/Snowfield";
 
 function AnimatedRoutes() {
   const location = useLocation();
@@ -29,8 +32,19 @@ function AnimatedRoutes() {
 }
 
 function App() {
+  useEffect(() => {
+    const fine = window.matchMedia("(pointer: fine)").matches;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const on = fine && !reduced;
+    document.documentElement.classList.toggle("has-custom-cursor", on);
+    return () => document.documentElement.classList.remove("has-custom-cursor");
+  }, []);
+
   return (
     <Router>
+      <Snowfield />
+      <ScrollProgress />
+      <CursorFollower />
       <Navbar />
       <AnimatedRoutes />
       <Footer />

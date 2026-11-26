@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { projects } from "../data/resumeData";
 import PageTransition from "../components/PageTransition";
+import ProjectVisual from "../components/ProjectVisual";
 import "./ProjectDetail.css";
 
 const ProjectDetail = () => {
@@ -54,24 +55,7 @@ const ProjectDetail = () => {
                   className="project-detail__image"
                 />
               ) : (
-                <div className="project-detail__mockup">
-                  <div className="mockup-bar">
-                    <span className="mockup-dot"></span>
-                    <span className="mockup-dot"></span>
-                    <span className="mockup-dot"></span>
-                  </div>
-                  <div className="mockup-content">
-                    <div className="mockup-line mockup-line--title"></div>
-                    <div className="mockup-line mockup-line--short"></div>
-                    <div className="mockup-grid">
-                      <div className="mockup-box"></div>
-                      <div className="mockup-box"></div>
-                      <div className="mockup-box"></div>
-                    </div>
-                    <div className="mockup-line"></div>
-                    <div className="mockup-line mockup-line--medium"></div>
-                  </div>
-                </div>
+                <ProjectVisual type={project.visual} />
               )}
             </div>
           </div>
@@ -159,9 +143,6 @@ const ProjectDetail = () => {
                   className="nav-project nav-prev"
                 >
                   <span className="nav-label">← Previous</span>
-                  <span className="nav-title">
-                    {projects[prevProject].title}
-                  </span>
                 </Link>
               ) : (
                 <div></div>
@@ -177,9 +158,6 @@ const ProjectDetail = () => {
                   className="nav-project nav-next"
                 >
                   <span className="nav-label">Next →</span>
-                  <span className="nav-title">
-                    {projects[nextProject].title}
-                  </span>
                 </Link>
               ) : (
                 <div></div>

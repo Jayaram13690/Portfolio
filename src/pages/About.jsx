@@ -3,27 +3,15 @@ import {
   personalInfo,
   education,
   internships,
-  skills,
   certificates,
 } from "../data/resumeData";
 import PageTransition from "../components/PageTransition";
+import useSpotlight from "../hooks/useSpotlight";
+import SkillsExplorer from "../components/SkillsExplorer";
 import "./About.css";
 
 const About = () => {
-  const stagger = {
-    animate: {
-      transition: { staggerChildren: 0.1 },
-    },
-  };
-
-  const fadeIn = {
-    initial: { opacity: 0, y: 30 },
-    animate: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.5, ease: [0.4, 0, 0.2, 1] },
-    },
-  };
+  const { onMouseMove } = useSpotlight();
 
   return (
     <PageTransition>
@@ -65,7 +53,8 @@ const About = () => {
               {education.map((edu, i) => (
                 <motion.div
                   key={i}
-                  className="edu-card"
+                  className="edu-card glow-card"
+                  onMouseMove={onMouseMove}
                   initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
@@ -129,8 +118,19 @@ const About = () => {
                       <div>
                         <h3>{intern.role}</h3>
                         <p className="timeline__company">{intern.company}</p>
+                        {(intern.type || intern.location) && (
+                          <p className="timeline__meta">
+                            {[intern.type, intern.location]
+                              .filter(Boolean)
+                              .join(" · ")}
+                          </p>
+                        )}
                       </div>
-                      <span className="timeline__duration">
+                      <span
+                        className={`timeline__duration ${
+                          intern.current ? "timeline__duration--current" : ""
+                        }`}
+                      >
                         {intern.duration}
                       </span>
                     </div>
@@ -157,30 +157,7 @@ const About = () => {
             >
               Skills<span className="accent-dot">.</span>
             </motion.h2>
-            <motion.div
-              className="skill-bars"
-              variants={stagger}
-              initial="initial"
-              whileInView="animate"
-              viewport={{ once: true }}
-            >
-              {skills.map((skill) => (
-                <motion.div
-                  key={skill.category}
-                  className="skill-bar"
-                  variants={fadeIn}
-                >
-                  <h4 className="skill-bar__title">{skill.category}</h4>
-                  <div className="skill-bar__items">
-                    {skill.items.map((item) => (
-                      <span key={item} className="skill-bar__tag">
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-                </motion.div>
-              ))}
-            </motion.div>
+            <SkillsExplorer />
           </div>
         </section>
 
@@ -199,7 +176,8 @@ const About = () => {
               {certificates.map((cert, i) => (
                 <motion.div
                   key={i}
-                  className="cert-card"
+                  className="cert-card glow-card"
+                  onMouseMove={onMouseMove}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}

@@ -335,3 +335,14 @@
     grid-template-columns: 1fr;
   }
 }
+
+.timeline__meta {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.timeline__duration--current {
+  color: var(--accent-secondary);
+  border-color: rgba(0, 212, 170, 0.35);
+}

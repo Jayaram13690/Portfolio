@@ -1,0 +1,366 @@
+/* ==========================================================================
+   Skills explorer: category tabs, category cards, skill tiles, detail panel
+   ========================================================================== */
+
+.skx {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ---- Category tabs ---- */
+.skx__tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.1));
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.skx__tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.skx__tab {
+  position: relative;
+  flex-shrink: 0;
+  background: none;
+  border: 0;
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: var(--text-secondary);
+  font: 500 0.85rem var(--font-primary);
+  cursor: pointer;
+  transition: color 0.25s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.skx__tab:hover {
+  color: var(--text-primary);
+}
+
+.skx__tab:focus-visible {
+  outline: 2px solid var(--accent-secondary);
+  outline-offset: 2px;
+}
+
+.skx__tab--active {
+  color: #fff;
+}
+
+.skx__tab-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--accent-gradient);
+  box-shadow: 0 6px 22px rgba(108, 99, 255, 0.35);
+  z-index: 0;
+}
+
+.skx__tab-label {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.skx__tab-icon {
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+}
+
+.skx__tab-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.skx__badge {
+  font-style: normal;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: var(--accent-secondary);
+  background: rgba(0, 212, 170, 0.1);
+  border: 1px solid rgba(0, 212, 170, 0.25);
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+/* ---- Category cards (All view) ---- */
+.skx__cats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 14px;
+}
+
+.skx-cat {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 16px;
+  color: inherit;
+  font: inherit;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01)), rgba(22, 22, 40, 0.18);
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.1));
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: border-color 0.3s, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s;
+}
+
+.skx-cat:hover {
+  transform: translateY(-3px);
+  border-color: rgba(139, 127, 255, 0.45);
+  box-shadow: 0 14px 40px rgba(108, 99, 255, 0.18);
+}
+
+.skx-cat:focus-visible {
+  outline: 2px solid var(--accent-secondary);
+  outline-offset: 3px;
+}
+
+.skx-cat__top {
+  display: flex;
+  align-items: center;
+}
+
+.skx-cat__icon {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--accent-gradient);
+  box-shadow: 0 6px 16px rgba(108, 99, 255, 0.3);
+}
+
+.skx-cat__icon svg {
+  width: 17px;
+  height: 17px;
+  stroke: #fff;
+}
+
+.skx-cat__name {
+  font: 600 1rem var(--font-display);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.skx-cat__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.skx-cat__chips span {
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 6px;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-color);
+}
+
+.skx-cat__more {
+  color: var(--accent-primary) !important;
+}
+
+.skx-cat__go {
+  margin-top: auto;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent-secondary);
+}
+
+/* ---- Skill tiles ---- */
+.skx__tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+
+.skx-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 8px;
+  height: 100%;
+  min-height: 132px;
+  padding: 14px;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01)), rgba(22, 22, 40, 0.18);
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.1));
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transition: border-color 0.25s, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s;
+}
+
+.skx-tile:hover {
+  transform: translateY(-2px);
+  border-color: rgba(139, 127, 255, 0.4);
+}
+
+.skx-tile:focus-visible {
+  outline: 2px solid var(--accent-secondary);
+  outline-offset: 2px;
+}
+
+/* Selected tile stays in place: no lift, so it lines up with its neighbours */
+.skx-tile--active,
+.skx-tile--active:hover {
+  transform: none;
+  border-color: var(--accent-secondary);
+  background: linear-gradient(145deg, rgba(0, 212, 170, 0.12), transparent), rgba(22, 22, 40, 0.25);
+}
+
+.skx-tile__icon {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 8px;
+  color: var(--accent-secondary);
+  background: rgba(0, 212, 170, 0.08);
+}
+
+.skx-tile__icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.skx-tile__name {
+  font: 600 0.9rem var(--font-primary);
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.skx-tile__desc {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ---- Panel: tiles and detail never overlap ---- */
+.skx__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ---- Detail panel ---- */
+.skx-detail {
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(0, 212, 170, 0.07), transparent), rgba(22, 22, 40, 0.2);
+  border: 1px solid rgba(0, 212, 170, 0.25);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.skx-detail__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.skx-detail__label {
+  font: 0.72rem var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-secondary);
+}
+
+.skx-detail__close {
+  background: none;
+  border: 0;
+  color: var(--text-secondary);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.skx-detail__title {
+  font-size: 1.2rem;
+  margin: 6px 0 8px;
+}
+
+.skx-detail__text {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+.skx-detail__sub {
+  display: block;
+  font: 0.68rem var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.skx-detail__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.skx-detail__chips span {
+  font-size: 0.74rem;
+  padding: 4px 10px;
+  border-radius: 7px;
+  color: var(--text-primary);
+  background: rgba(108, 99, 255, 0.1);
+  border: 1px solid rgba(108, 99, 255, 0.22);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 480px) {
+  .skx__tiles {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .skx-tile {
+    padding: 12px;
+  }
+  .skx__cats {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skx-cat,
+  .skx-tile {
+    transition: none;
+  }
+}

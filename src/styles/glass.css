@@ -1,0 +1,444 @@
+/* ==========================================================================
+   GLASS LAYER
+   Loaded after the page stylesheets (see main.jsx), so these rules win by
+   source order. Covers the card surfaces, the navbar, the aurora background
+   and the primary-button shine.
+   ========================================================================== */
+
+:root {
+  --glass-fill: rgba(22, 22, 40, 0.18);
+  --glass-sheen: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0.01) 50%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  --glass-border: rgba(255, 255, 255, 0.11);
+  --glass-border-hover: rgba(139, 127, 255, 0.45);
+  --glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 12px 40px rgba(0, 0, 0, 0.35);
+  --glass-shadow-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 20px 60px rgba(0, 0, 0, 0.45),
+    0 0 40px rgba(108, 99, 255, 0.18);
+  --glass-blur: blur(14px) saturate(140%);
+}
+
+/* ---------- Glass surfaces ---------- */
+.skill-card,
+.project-card,
+.edu-card,
+.cert-card,
+.timeline__content,
+.cta-block {
+  background: var(--glass-sheen), var(--glass-fill);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  transition:
+    border-color 0.35s var(--ease-out),
+    box-shadow 0.35s var(--ease-out),
+    background-color 0.35s var(--ease-out);
+}
+
+.skill-card:hover,
+.project-card:hover,
+.edu-card:hover,
+.cert-card:hover,
+.timeline__content:hover {
+  border-color: var(--glass-border-hover);
+  box-shadow: var(--glass-shadow-hover);
+}
+
+/* ---------- Compact sizing ---------- */
+.skill-card {
+  padding: 20px 20px 18px;
+  border-radius: 16px;
+}
+
+.skill-card__icon {
+  width: 36px;
+  height: 36px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+}
+
+.skill-card__icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.skill-card__title {
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+}
+
+.skill-card__tags {
+  gap: 6px;
+}
+
+.skill-tag {
+  font-size: 0.72rem;
+  padding: 3px 9px;
+}
+
+.projects-grid {
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.project-card {
+  border-radius: 16px;
+}
+
+.project-card__visual {
+  height: 110px;
+}
+
+.project-card__content {
+  padding: 12px 14px 14px;
+}
+
+.project-card__meta {
+  margin-bottom: 8px;
+}
+
+.project-card__desc {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  margin: 6px 0 10px;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.project-card__title {
+  font-size: 0.95rem;
+}
+
+.project-card__tech {
+  margin-bottom: 12px;
+}
+
+.project-card__chip {
+  font-size: 0.66rem;
+  padding: 2px 8px;
+}
+
+.project-card__cta {
+  font-size: 0.82rem;
+}
+
+.edu-card,
+.cert-card,
+.timeline__content,
+.cta-block {
+  border-radius: 16px;
+}
+
+.edu-card {
+  padding: 18px;
+}
+
+.cert-card {
+  padding: 14px 16px;
+}
+
+.cert-card__badge {
+  width: 34px;
+  height: 34px;
+}
+
+.timeline__content {
+  padding: 18px 20px;
+}
+
+/* Project cards: keep the image area clean and frosted at the edge */
+.project-card__visual {
+  position: relative;
+  background: transparent;
+}
+
+.project-card__visual::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 40%;
+  background: linear-gradient(to top, rgba(10, 10, 15, 0.55), transparent);
+  pointer-events: none;
+}
+
+/* Icon chips inside glass cards glow slightly */
+.skill-card__icon,
+.edu-card__icon {
+  box-shadow:
+    0 8px 24px rgba(108, 99, 255, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+/* ---------- Navbar ---------- */
+.navbar--scrolled {
+  background: rgba(10, 10, 18, 0.55);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* ---------- Aurora background ---------- */
+body {
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 35% at 20% 25%, rgba(108, 99, 255, 0.16), transparent 70%),
+    radial-gradient(35% 30% at 80% 20%, rgba(0, 212, 170, 0.12), transparent 70%),
+    radial-gradient(45% 40% at 60% 90%, rgba(108, 99, 255, 0.1), transparent 70%);
+  will-change: transform;
+  animation: aurora-drift 24s ease-in-out infinite alternate;
+}
+
+@keyframes aurora-drift {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2%, 2%, 0) scale(1.05);
+  }
+  100% {
+    transform: translate3d(-1%, 3%, 0) scale(1.02);
+  }
+}
+
+/* ---------- Primary button shine ---------- */
+.btn--primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn--primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: left 0.7s var(--ease-out);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.btn--primary:hover::after {
+  left: 130%;
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    animation: none;
+  }
+  .btn--primary::after {
+    transition: none;
+  }
+}
+
+/* Fallback when backdrop-filter is unsupported: solid, readable surfaces */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .skill-card,
+  .project-card,
+  .edu-card,
+  .cert-card,
+  .timeline__content,
+  .cta-block {
+    background: #1a1a2e;
+  }
+}
+
+/* ---------- Projects: card slider ---------- */
+.pslider {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.pslider__viewport {
+  overflow: hidden;
+  border-radius: 20px;
+  padding: 10px 0 18px;
+  outline: none;
+}
+
+.pslider__viewport:focus-visible {
+  box-shadow: 0 0 0 2px var(--accent-secondary);
+}
+
+.pslider__track {
+  display: flex;
+  cursor: grab;
+  touch-action: pan-y;
+  will-change: transform;
+}
+
+.pslider__track:active {
+  cursor: grabbing;
+}
+
+.pslide {
+  flex: 0 0 auto;
+  display: flex;
+  user-select: none;
+}
+
+/* Square cards: image on top (42%), content fills the rest */
+.pslide .project-card {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  height: auto;
+}
+
+.pslide .project-card__link-wrapper {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+}
+
+.pslide .project-card__visual {
+  flex: 0 0 42%;
+  height: auto;
+  min-height: 0;
+}
+
+.pslide .project-visual {
+  min-height: 0;
+  padding: 8px;
+}
+
+.pslide .project-card__content {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px 16px;
+}
+
+.pslide .project-card__meta {
+  margin-bottom: 8px;
+}
+
+.pslide .project-card__title {
+  font-size: 1.05rem;
+  line-height: 1.25;
+}
+
+.pslide .project-card__desc {
+  display: none;
+}
+
+.pslide .project-card__tech {
+  margin: 0 0 auto;
+}
+
+.pslide .project-card__cta {
+  margin-top: 10px;
+}
+
+.pslider__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.pslider__dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pslider__dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s;
+}
+
+.pslider__dot:hover {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.pslider__dot--active {
+  width: 26px;
+  background: var(--accent-gradient);
+}
+
+.pslider__dot:focus-visible {
+  outline: 2px solid var(--accent-secondary);
+  outline-offset: 3px;
+}
+
+.projects-rail__btn {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 1.05rem;
+  color: var(--text-primary);
+  cursor: pointer;
+  background: rgba(22, 22, 40, 0.3);
+  border: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: border-color 0.25s, color 0.25s, opacity 0.25s, transform 0.25s;
+}
+
+.projects-rail__btn:hover:not(:disabled) {
+  border-color: var(--accent-secondary);
+  color: var(--accent-secondary);
+  transform: translateY(-1px);
+}
+
+.projects-rail__btn:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.projects-rail__btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.projects-rail__btn:focus-visible {
+  outline: 2px solid var(--accent-secondary);
+  outline-offset: 3px;
+}
+
+/* ---------- Snowfield background ---------- */
+.snowfield {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
