@@ -49,9 +49,6 @@ const Navbar = () => {
               {link.label}
             </Link>
           ))}
-          <a href={`mailto:${personalInfo.email}`} className="navbar__cta">
-            Hire me
-          </a>
         </div>
 
         <button

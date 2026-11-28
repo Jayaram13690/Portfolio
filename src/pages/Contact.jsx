@@ -10,25 +10,55 @@ const Contact = () => {
     email: "",
     message: "",
   });
-  const [submitted, setSubmitted] = useState(false);
+  // "idle" | "sending" | "sent" | "error"
+  const [status, setStatus] = useState("idle");
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const mailtoLink = `mailto:${personalInfo.email}?subject=Portfolio Contact from ${formData.name}&body=${encodeURIComponent(formData.message)}%0A%0AFrom: ${formData.email}`;
-    window.location.href = mailtoLink;
-    setSubmitted(true);
-    // Reset form data after submission
-    setFormData({
-      name: "",
-      email: "",
-      message: ""
-    });
-    setTimeout(() => setSubmitted(false), 3000);
+    setStatus("sending");
+    try {
+      // Sends the message straight to the owner's inbox via FormSubmit (no mail client opens).
+      const response = await fetch(
+        `https://formsubmit.co/ajax/${personalInfo.email}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            name: formData.name,
+            email: formData.email,
+            message: formData.message,
+            _subject: `Portfolio Contact from ${formData.name}`,
+            _replyto: formData.email,
+            _captcha: "false",
+          }),
+        }
+      );
+      const result = await response.json();
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "Request failed");
+      }
+      setStatus("sent");
+      setFormData({ name: "", email: "", message: "" });
+    } catch (err) {
+      console.error("Contact form error:", err);
+      setStatus("error");
+    }
+    setTimeout(() => setStatus("idle"), 4000);
   };
+
+  const buttonLabel = {
+    idle: "Send message",
+    sending: "Sending...",
+    sent: "Message sent!",
+    error: "Failed, try again",
+  }[status];
 
   const contactMethods = [
     {
@@ -210,8 +240,9 @@ const Contact = () => {
                   <button
                     type="submit"
                     className="btn btn--primary btn--lg contact-form__submit"
+                    disabled={status === "sending"}
                   >
-                    {submitted ? "Opening mail client..." : "Send message"}
+                    {buttonLabel}
                     <svg
                       width="16"
                       height="16"
